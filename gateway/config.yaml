@@ -1,0 +1,38 @@
+# Gateway configuration. Validated by gateway/config.py (AppConfig); unknown keys are rejected.
+# Later phases add their own sections (routing, cache, budgets) when they are implemented.
+
+pricing_as_of: "2026-10-31"
+
+tiers:
+  small:
+    litellm_model: "ollama_chat/qwen2.5:3b"
+    ollama_model: "qwen2.5:3b"
+    price_per_1k_input_usd: 0.0     # local model; amortized hardware view is reported separately
+    price_per_1k_output_usd: 0.0
+    timeout_s: 30
+    max_output_tokens: 512
+  large:
+    # Deployment name comes from the AZURE_DEPLOYMENT_NAME env var at runtime.
+    litellm_model: "azure/${AZURE_DEPLOYMENT_NAME}"
+    price_per_1k_input_usd: 0.0     # TBD: fill from the Azure price sheet in Phase 1
+    price_per_1k_output_usd: 0.0    # TBD
+    timeout_s: 60
+    max_output_tokens: 1024
+
+embedding:
+  model: "nomic-embed-text"
+
+# Deterministic fake LLM used when PROVIDER_MODE=mock (tests, CI, demo without keys or GPU).
+mock:
+  small:
+    base_latency_ms: 40
+    per_output_token_ms: 2.0
+    output_tokens: 64
+  large:
+    base_latency_ms: 300
+    per_output_token_ms: 8.0
+    output_tokens: 96
+  fail_trigger: "MOCK_FAIL"
+
+health:
+  timeout_s: 1.5
