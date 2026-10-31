@@ -14,7 +14,7 @@ Headline claim to prove: "Reduced LLM cost by X% and p50 latency by Y% at Z% qua
 versus always using the large model, on a held-out benchmark."
 
 ## Stack
-Python 3.11+, uv, FastAPI, Pydantic v2, LiteLLM, Redis Stack (RediSearch vector index),
+Python 3.11+, uv, FastAPI, Pydantic v2, LiteLLM, Redis 8 (built-in Query Engine vector index; see ADR-0001),
 Postgres + SQLAlchemy 2 async + Alembic, Ollama (chat + embeddings; vLLM optional), scikit-learn,
 LangGraph (demo agent only), Prometheus + Grafana, Locust or k6, pytest, ruff, mypy,
 Docker Compose.
